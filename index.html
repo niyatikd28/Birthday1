@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+text-align:center;
+}
+
+/* START BUTTON */
+#startBtn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:18px 30px;
+font-size:20px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* MESSAGE CARD */
+.card{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+width:80%;
+max-width:420px;
+}
+
+/* TYPING EFFECT */
+#typing{
+border-right:3px solid #ff4d6d;
+white-space:pre-line;
+overflow:hidden;
+width:0;
+animation:typing 5s steps(60,end) forwards, blink .8s infinite;
+}
+@keyframes typing{from{width:0} to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* BALLOONS */
+.balloon{
+position:absolute;
+bottom:-120px;
+width:50px;
+height:65px;
+border-radius:50%;
+animation:float 10s infinite ease-in;
+}
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:40px;
+background:#555;
+left:50%;
+top:65px;
+}
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* FIREWORKS */
+.fire{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:yellow;
+animation:explode 1s linear forwards;
+}
+@keyframes explode{
+0%{transform:scale(1);opacity:1}
+100%{transform:scale(25);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn" onclick="start()">🎁 Click to open your surprise</button>
+
+<div class="card" id="card">
+<h2>🎉 Happy Birthday Khaduss 🎂</h2>
+<p id="typing">
+Wishing you lot's of happiness, laughter and a year full of fun!! 
+You will be always one of my favorite people ❤️ 
+Ani jara शहाण्यासारखं वाग aniiiii ajun ky ny... 😌
+</p>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+document.getElementById("startBtn").style.display="none";
+document.getElementById("card").style.display="block";
+
+/* PLAY MUSIC */
+document.getElementById("music").play();
+
+/* BALLOONS */
+for(let i=0;i<12;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background=`hsl(${Math.random()*360},70%,70%)`;
+b.style.animationDuration=6+Math.random()*5+"s";
+document.body.appendChild(b);
+}
+
+/* AUTO FIREWORKS */
+setInterval(firework,900);
+}
+
+/* FIREWORK FUNCTION */
+function firework(){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*80+"vh";
+f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+
+/* CLICK FIREWORKS EXTRA */
+document.body.addEventListener("click",firework);
+
+</script>
+
+</body>
+</html>
