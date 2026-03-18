@@ -6,159 +6,188 @@
 
 <style>
 body{
-margin:0;
-overflow:hidden;
-font-family:Arial, sans-serif;
-background:linear-gradient(135deg,#ffdde1,#ee9ca7);
-text-align:center;
+    margin:0;
+    overflow:hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#667eea,#764ba2,#ff9a9e,#fbc2eb);
+    background-size:400% 400%;
+    animation:bgMove 12s infinite alternate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
 }
 
-/* START BUTTON */
+@keyframes bgMove{ 0%{background-position:0% 50%} 100%{background-position:100% 50%} }
+
+/* COUNTDOWN STYLING */
+#timerContainer {
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+}
+
+#timer {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+/* START BUTTON (Hidden by default) */
 #startBtn{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-padding:18px 30px;
-font-size:20px;
-border:none;
-border-radius:12px;
-background:#ff4d6d;
-color:white;
-cursor:pointer;
-box-shadow:0 8px 20px rgba(0,0,0,0.2);
-z-index:10;
+    display: none; 
+    padding: 18px 35px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    background: #ff6a00;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 106, 0, 0.4);
+    z-index: 10;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
 /* MESSAGE CARD */
 .card{
-display:none;
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-background:white;
-padding:40px;
-border-radius:20px;
-box-shadow:0 20px 40px rgba(0,0,0,0.2);
-width:80%;
-max-width:420px;
-z-index:10;
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background: white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    width:85%;
+    max-width:420px;
+    z-index:30;
+    border:4px solid #ffcc00;
 }
 
-/* TYPING EFFECT */
-#typing{
-border-right:3px solid #ff4d6d;
-white-space:pre-line;
-overflow:hidden;
-width:0;
-animation:typing 5s steps(60,end) forwards, blink .8s infinite;
-}
-@keyframes typing{from{width:0} to{width:100%}}
-@keyframes blink{50%{border-color:transparent}}
+/* Reuse your existing Balloon/Confetti/Firework CSS here */
+.balloon{ position:absolute; bottom:-120px; width:50px; height:65px; border-radius:50%; animation:float linear infinite; z-index:1; }
+.balloon::after{ content:""; position:absolute; width:2px; height:40px; background:#555; left:50%; top:65px; }
+@keyframes float{ 0%{transform:translateY(0)} 100%{transform:translateY(-120vh)} }
 
-/* BALLOONS */
-.balloon{
-position:absolute;
-bottom:-120px;
-width:50px;
-height:65px;
-border-radius:50%;
-animation:float linear infinite;
-z-index:1;
-}
-.balloon::after{
-content:"";
-position:absolute;
-width:2px;
-height:40px;
-background:#555;
-left:50%;
-top:65px;
-}
-@keyframes float{
-0%{transform:translateY(0)}
-100%{transform:translateY(-120vh)}
-}
+.confetti{ position:absolute; width:8px; height:8px; animation:fall 5s linear infinite; }
+@keyframes fall{ 0%{transform:translateY(-10vh) rotate(0deg)} 100%{transform:translateY(110vh) rotate(360deg)} }
 
-/* FIREWORKS */
-.fire{
-position:absolute;
-width:6px;
-height:6px;
-border-radius:50%;
-animation:explode 1s linear forwards;
-z-index:2;
-}
-@keyframes explode{
-0%{transform:scale(1);opacity:1}
-100%{transform:scale(25);opacity:0}
-}
+.fire{ position:absolute; width:6px; height:6px; border-radius:50%; animation:explode 1s linear forwards; z-index:2; }
+@keyframes explode{ 0%{transform:scale(1);opacity:1} 100%{transform:scale(25);opacity:0} }
+
+#typing { font-size: 1.1rem; line-height: 1.6; color: #444; }
 </style>
 </head>
 
 <body>
 
-<button id="startBtn" onclick="start()">🎁 Click here to open </button>
+<div id="timerContainer">
+    <h2 style="margin:0;">The Surprise Unlocks In...</h2>
+    <div id="timer">00:00:00:00</div>
+</div>
+
+<button id="startBtn" onclick="start()">🎁 Click Here To Open</button>
 
 <div class="card" id="card">
-<h2>🎉 Happy Birthday 🎂</h2>
-<p id="typing">
-Wishing you lot's of happiness, laughter and a year full of fun!! 
-You will always be my favorite person ❤️ 
-Aniiii शहाण्यासारखं वाग aniiiii ajun ky ny... 😌🥰❤️
-</p>
+    <h2>🎉 Happy Birthday 🎂</h2>
+    <p id="typing">
+    Wishing you lot's of happiness, laughter and a year full of fun!! 
+    You will always be my favorite person ❤️ 
+    Ani jara शहाण्यासारखं वाग aniiiii nehmi HAPPY raha ajun ky ny... 😌🥰❤️
+    </p>
 </div>
 
 <audio id="music" loop>
-<source src="music.mp3" type="audio/mpeg">
+    <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
+// 1. SET THE BIRTHDAY DATE HERE (Year, Month (0-11), Day, Hour, Min)
+// Example: March 19th, 2026 at Midnight
+const targetDate = new Date("March 19 , 2026 00:00:00").getTime();
 
-/* CREATE BALLOONS ON PAGE LOAD */
-function createBalloons(){
-for(let i=0;i<15;i++){
-let b=document.createElement("div");
-b.className="balloon";
-b.style.left=Math.random()*100+"vw";
-b.style.background=`hsl(${Math.random()*360},70%,70%)`;
-b.style.animationDuration=6+Math.random()*6+"s";
-document.body.appendChild(b);
-}
-}
+const timerDisplay = document.getElementById("timer");
+const timerContainer = document.getElementById("timerContainer");
+const startBtn = document.getElementById("startBtn");
 
-createBalloons(); // balloons appear immediately
+const countdown = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
 
+    // Time calculations
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Display the result
+    timerDisplay.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    // If countdown is finished
+    if (distance < 0) {
+        clearInterval(countdown);
+        timerContainer.style.display = "none"; // Hide timer
+        startBtn.style.display = "block";    // Show button
+    }
+}, 1000);
 
 function start(){
-document.getElementById("startBtn").style.display="none";
-document.getElementById("card").style.display="block";
-
-/* PLAY MUSIC */
-document.getElementById("music").play();
-
-/* AUTO FIREWORKS */
-setInterval(firework,900);
+    startBtn.style.display="none";
+    document.getElementById("card").style.display="block";
+    let music = document.getElementById("music");
+    music.play().catch(()=>{});
+    setInterval(firework, 900);
+    createBalloons();
+    createConfetti();
 }
 
-/* FIREWORK FUNCTION */
+// Effects functions (Keeping your original logic)
+function createBalloons(){
+    for(let i=0;i<18;i++){
+        let b=document.createElement("div");
+        b.className="balloon";
+        b.style.left=Math.random()*100+"vw";
+        b.style.background=`hsl(${Math.random()*360},80%,60%)`;
+        b.style.animationDuration=6+Math.random()*6+"s";
+        document.body.appendChild(b);
+    }
+}
+
+function createConfetti(){
+    for(let i=0;i<40;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},90%,60%)`;
+        c.style.animationDuration=3+Math.random()*4+"s";
+        document.body.appendChild(c);
+    }
+}
+
 function firework(){
-let f=document.createElement("div");
-f.className="fire";
-f.style.left=Math.random()*100+"vw";
-f.style.top=Math.random()*80+"vh";
-f.style.background=`hsl(${Math.random()*360},100%,60%)`;
-document.body.appendChild(f);
-setTimeout(()=>f.remove(),1000);
+    let f=document.createElement("div");
+    f.className="fire";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*80+"vh";
+    f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
 }
-
-/* CLICK FIREWORKS EXTRA */
-document.body.addEventListener("click",firework);
-
 </script>
 
 </body>
 </html>
-
-
